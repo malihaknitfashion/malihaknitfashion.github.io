@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maliha Knit Fashion Limited | Your Apparel Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8751A;
+    --dark: #1a1a1a;
+    --light: #f8f5f0;
+    --white: #ffffff;
+    --gray: #666;
+    --light-gray: #f0ede8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(26,26,26,0.97);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+
+  .nav-links a {
+    color: #ccc; text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1a0a 50%, #1a1a1a 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(232,117,26,0.03) 2px,
+      rgba(232,117,26,0.03) 4px
+    );
+  }
+
+  .hero-content { position: relative; z-index: 1; padding: 20px; }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 0.75rem; letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 8px 20px; margin-bottom: 30px;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; line-height: 1;
+    color: var(--white);
+    animation: fadeUp 1s ease 0.2s forwards; opacity: 0;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: #aaa; margin-top: 20px;
+    font-weight: 300; letter-spacing: 3px;
+    animation: fadeUp 1s ease 0.4s forwards; opacity: 0;
+  }
+
+  .hero-btns {
+    margin-top: 50px; display: flex; gap: 20px;
+    justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.6s forwards; opacity: 0;
+  }
+
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 15px 40px; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover { background: #c5611a; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid #aaa; color: #aaa;
+    padding: 15px 40px; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  .scroll-line {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    color: #666; font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line::after {
+    content: ''; width: 1px; height: 50px;
+    background: linear-gradient(to bottom, #666, transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; }
+
+  .section-tag {
+    font-size: 0.75rem; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 15px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 30px;
+  }
+
+  .section-line {
+    width: 60px; height: 3px;
+    background: var(--orange); margin-bottom: 30px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .about-text p {
+    color: var(--gray); line-height: 1.9;
+    margin-bottom: 20px; font-size: 1rem;
+  }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 30px; margin-top: 40px;
+  }
+
+  .stat {
+    border-left: 3px solid var(--orange);
+    padding-left: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-size: 0.8rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray);
+    margin-top: 5px;
+  }
+
+  .about-image {
+    background: var(--dark);
+    height: 500px; position: relative;
+    overflow: hidden;
+  }
+
+  .about-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.8;
+  }
+
+  .about-image-tag {
+    position: absolute; bottom: 30px; left: 30px;
+    background: var(--orange);
+    color: var(--white); padding: 12px 25px;
+    font-size: 0.8rem; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 600;
+  }
+
+  /* CERTS */
+  .certs-section {
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .certs-section .section-title { color: var(--white); }
+
+  .certs-grid {
+    display: flex; gap: 30px;
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 50px; max-width: 800px; margin-inline: auto;
+  }
+
+  .cert-badge {
+    border: 2px solid var(--orange);
+    padding: 25px 40px;
+    text-align: center; min-width: 150px;
+    transition: all 0.3s;
+  }
+
+  .cert-badge:hover {
+    background: var(--orange);
+    transform: translateY(-5px);
+  }
+
+  .cert-badge:hover .cert-name { color: var(--white); }
+
+  .cert-icon { font-size: 2rem; margin-bottom: 10px; }
+
+  .cert-name {
+    font-size: 0.9rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* PRODUCTS */
+  .products-section {
+    background: var(--light-gray);
+    max-width: 100%;
+  }
+
+  .products-inner { max-width: 1200px; margin: 0 auto; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px; margin-top: 50px;
+  }
+
+  .product-card {
+    background: var(--white);
+    padding: 30px 20px; text-align: center;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s; cursor: default;
+  }
+
+  .product-card:hover {
+    border-bottom-color: var(--orange);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .product-icon { font-size: 2.5rem; margin-bottom: 15px; }
+
+  .product-name {
+    font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* CAPACITY */
+  .capacity-section {
+    background: var(--white);
+  }
+
+  .capacity-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .capacity-cards { display: flex; flex-direction: column; gap: 20px; }
+
+  .capacity-card {
+    background: var(--light-gray);
+    padding: 30px; border-left: 4px solid var(--orange);
+    display: flex; align-items: center; gap: 25px;
+  }
+
+  .cap-icon { font-size: 2.5rem; }
+
+  .cap-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--orange);
+  }
+
+  .cap-label {
+    font-size: 0.8rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray);
+  }
+
+  .machinery-list { margin-top: 20px; }
+
+  .machinery-list h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 20px;
+  }
+
+  .machinery-item {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+  }
+
+  .machinery-item:last-child { border-bottom: none; }
+
+  .machinery-brand {
+    font-size: 0.75rem; color: var(--orange);
+    font-weight: 600; letter-spacing: 1px;
+  }
+
+  /* CUSTOMERS */
+  .customers-section {
+    background: var(--orange); text-align: center;
+  }
+
+  .customers-section .section-tag { color: rgba(255,255,255,0.7); }
+  .customers-section .section-title { color: var(--white); }
+  .customers-section .section-line { background: var(--white); margin: 0 auto 30px; }
+
+  .customers-grid {
+    display: flex; gap: 20px;
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 50px;
+  }
+
+  .customer-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: var(--white); padding: 15px 30px;
+    font-size: 0.85rem; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .customer-pill:hover {
+    background: var(--white); color: var(--orange);
+    transform: translateY(-3px);
+  }
+
+  /* MANAGEMENT */
+  .management-section {
+    background: var(--dark);
+  }
+
+  .management-section .section-title { color: var(--white); }
+  .management-section .section-tag { color: var(--orange); }
+
+  .mgmt-inner { max-width: 1200px; margin: 0 auto; }
+
+  .mgmt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px; margin-top: 50px;
+  }
+
+  .mgmt-card {
+    border: 1px solid #333; padding: 30px 20px;
+    text-align: center; transition: all 0.3s;
+  }
+
+  .mgmt-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-5px);
+  }
+
+  .mgmt-avatar {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--orange); margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--white);
+  }
+
+  .mgmt-name {
+    color: var(--white); font-weight: 600;
+    font-size: 1rem; margin-bottom: 8px;
+  }
+
+  .mgmt-title {
+    color: var(--orange); font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .mgmt-email {
+    color: #666; font-size: 0.8rem;
+    word-break: break-all;
+  }
+
+  /* QUALITY */
+  .quality-section {
+    background: var(--light-gray);
+  }
+
+  .quality-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .quality-points { display: flex; flex-direction: column; gap: 25px; }
+
+  .quality-point {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+
+  .quality-icon {
+    width: 50px; height: 50px; min-width: 50px;
+    background: var(--orange); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .quality-text h4 {
+    font-weight: 600; margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  .quality-text p {
+    color: var(--gray); font-size: 0.9rem; line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--white);
+  }
+
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 30px; }
+
+  .contact-item {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 45px; height: 45px; min-width: 45px;
+    background: var(--orange); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  .contact-label {
+    font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 5px;
+  }
+
+  .contact-value {
+    font-size: 0.95rem; color: var(--dark); line-height: 1.6;
+  }
+
+  .bank-info {
+    background: var(--light-gray); padding: 30px;
+    border-left: 4px solid var(--orange);
+  }
+
+  .bank-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 20px;
+  }
+
+  .bank-detail {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+  }
+
+  .bank-detail:last-child { border-bottom: none; }
+  .bank-key { color: var(--gray); }
+  .bank-val { font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: #111; color: #666;
+    text-align: center; padding: 40px;
+    font-size: 0.85rem; letter-spacing: 1px;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .about, .capacity-inner, .quality-inner, .contact-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .about-image { height: 300px; }
+    .hero h1 { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>MALIHA</span> KNIT FASHION</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#capacity">Capacity</a></li>
+    <li><a href="#customers">Customers</a></li>
+    <li><a href="#management">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">Est. 2014 · Bangladesh</div>
+    <h1><span>MALIHA</span><br>KNIT FASHION<br>LIMITED</h1>
+    <p class="hero-sub">Your Apparel Partner</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">Explore Us</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-line">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--white); padding: 100px 40px;">
+  <div class="about">
+    <div class="about-text">
+      <p class="section-tag">Who We Are</p>
+      <h2 class="section-title">Your Trusted Apparel Manufacturing Partner</h2>
+      <div class="section-line"></div>
+      <p>Maliha Knit Fashion Limited is one of the most successful textile manufacturers in Bangladesh — a country with great potential in garment manufacturing. Established in 2014, MALIHA has acquired a versatile production chain to cater flexible orders in shorter lead-time.</p>
+      <p>Holding industry-standard certifications including <strong>BSCI</strong>, <strong>SEDEX</strong>, and <strong>OEKO-TEX</strong>, MALIHA assures the perfect blend of quality and efficiency. The company has been continuously expanding capacity, developing a skilled workforce and introducing integrated technologies to remain globally up-to-date.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">2014</div>
+          <div class="stat-label">Established</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">650</div>
+          <div class="stat-label">Total Manpower</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">60,000</div>
+          <div class="stat-label">Sq.Ft Factory</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Sewing Lines</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Maliha Knit Fashion Factory" onerror="this.style.background='#2d1a0a'">
+      <div class="about-image-tag">Since 2014</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section" id="certifications">
+  <p class="section-tag">Compliance & Standards</p>
+  <h2 class="section-title" style="color:white;">Our Certifications</h2>
+  <div class="section-line" style="margin: 0 auto 20px;"></div>
+  <div class="certs-grid">
+    <div class="cert-badge">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-name">BSCI</div>
+    </div>
+    <div class="cert-badge">
+      <div class="cert-icon">✅</div>
+      <div class="cert-name">SEDEX</div>
+    </div>
+    <div class="cert-badge">
+      <div class="cert-icon">🌿</div>
+      <div class="cert-name">OEKO-TEX</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="background: var(--light-gray); padding: 100px 40px;">
+  <div class="products-inner">
+    <p class="section-tag">What We Make</p>
+    <h2 class="section-title">Our Products</h2>
+    <div class="section-line"></div>
+    <p style="color: var(--gray); max-width: 700px; line-height: 1.9;">Over the years, MALIHA has manufactured a wide variety of knitwear products using Cotton, Polyester, CVC, PC, Organic, BCI, and Modal yarns — keeping track of the latest market trends.</p>
+    <div class="products-grid">
+      <div class="product-card"><div class="product-icon">👕</div><div class="product-name">T-Shirt (Basic/Fancy)</div></div>
+      <div class="product-card"><div class="product-icon">👔</div><div class="product-name">Polo Shirt (Basic/Fancy)</div></div>
+      <div class="product-card"><div class="product-icon">🩳</div><div class="product-name">Short Pant</div></div>
+      <div class="product-card"><div class="product-icon">👖</div><div class="product-name">Long Pant</div></div>
+      <div class="product-card"><div class="product-icon">🩲</div><div class="product-name">Boxer & Under Wear</div></div>
+      <div class="product-card"><div class="product-icon">🧥</div><div class="product-name">Sweat Shirt & Pant</div></div>
+      <div class="product-card"><div class="product-icon">🧣</div><div class="product-name">Jacket</div></div>
+      <div class="product-card"><div class="product-icon">🌙</div><div class="product-name">Night Wear</div></div>
+      <div class="product-card"><div class="product-icon">👶</div><div class="product-name">Children Items</div></div>
+      <div class="product-card"><div class="product-icon">👗</div><div class="product-name">Ladies Wear</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPACITY -->
+<section id="capacity" class="capacity-section">
+  <div class="capacity-inner">
+    <div>
+      <p class="section-tag">Production Power</p>
+      <h2 class="section-title">Our Capacity</h2>
+      <div class="section-line"></div>
+      <div class="capacity-cards">
+        <div class="capacity-card">
+          <div class="cap-icon">👕</div>
+          <div>
+            <div class="cap-num">16,000</div>
+            <div class="cap-label">Basic T-Shirts Per Day</div>
+          </div>
+        </div>
+        <div class="capacity-card">
+          <div class="cap-icon">👔</div>
+          <div>
+            <div class="cap-num">6,000</div>
+            <div class="cap-label">Polo Shirts Per Day</div>
+          </div>
+        </div>
+        <div class="capacity-card">
+          <div class="cap-icon">🧶</div>
+          <div>
+            <div class="cap-num">24</div>
+            <div class="cap-label">Knitting Machines (Pailong Taiwan)</div>
+          </div>
+        </div>
+        <div class="capacity-card">
+          <div class="cap-icon">🏭</div>
+          <div>
+            <div class="cap-num">10 Tons</div>
+            <div class="cap-label">Dyeing Capacity (Under Process)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="machinery-list">
+      <h3>Key Machinery</h3>
+      <div class="machinery-item">
+        <span>Single Needle Lock Stitch (89 pcs)</span>
+        <span class="machinery-brand">Brother · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Over Lock 4 Thread (109 pcs)</span>
+        <span class="machinery-brand">Pegasus · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Cylinder Bed Flat Lock (20 pcs)</span>
+        <span class="machinery-brand">Pegasus · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Button Hole & Button Stitch</span>
+        <span class="machinery-brand">Juki · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Vacuum Table (20 pcs)</span>
+        <span class="machinery-brand">Naomoto · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Heater Less Iron (20 pcs)</span>
+        <span class="machinery-brand">Naomoto · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Bartack (2 pcs)</span>
+        <span class="machinery-brand">Brother · Japan</span>
+      </div>
+      <div class="machinery-item">
+        <span>Elastic Joint & Attach</span>
+        <span class="machinery-brand">Pegasus · Japan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers" class="customers-section">
+  <p class="section-tag">Global Reach</p>
+  <h2 class="section-title">Our Valued Customers</h2>
+  <div class="section-line"></div>
+  <div class="customers-grid">
+    <div class="customer-pill">🇺🇸 Switch USA</div>
+    <div class="customer-pill">🇵🇱 Promoda · Poland</div>
+    <div class="customer-pill">🇬🇷 Jumbo · Greece</div>
+    <div class="customer-pill">🇿🇦 Forever Fashion · South Africa</div>
+    <div class="customer-pill">🇵🇱 Moodo Urban · Poland</div>
+  </div>
+</section>
+
+<!-- MANAGEMENT -->
+<section id="management" class="management-section">
+  <div class="mgmt-inner">
+    <p class="section-tag">Leadership</p>
+    <h2 class="section-title" style="color:white;">Our Management Team</h2>
+    <div class="section-line"></div>
+    <div class="mgmt-grid">
+      <div class="mgmt-card">
+        <div class="mgmt-avatar">S</div>
+        <div class="mgmt-name">Mrs. Sultana Begum</div>
+        <div class="mgmt-title">Chairman</div>
+        <div class="mgmt-email">sultana@malihaknitfashion.com</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-avatar">G</div>
+        <div class="mgmt-name">Hazi Md. Gias Uddin</div>
+        <div class="mgmt-title">Managing Director</div>
+        <div class="mgmt-email">gias@malihaknitfashion.com</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-avatar">A</div>
+        <div class="mgmt-name">Azmat Ali</div>
+        <div class="mgmt-title">Director</div>
+        <div class="mgmt-email">azmat@malihaknitfashion.com</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-avatar">M</div>
+        <div class="mgmt-name">Md. Mizanur Rahaman</div>
+        <div class="mgmt-title">Director of Administration</div>
+        <div class="mgmt-email">mizan@malihaknitfashion.com</div>
+      </div>
+      <div class="mgmt-card">
+        <div class="mgmt-avatar">F</div>
+        <div class="mgmt-name">Fakrul Alam Majumder</div>
+        <div class="mgmt-title">Executive Director</div>
+        <div class="mgmt-email">fakrul@malihaknitfashion.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="quality-section">
+  <div class="quality-inner">
+    <div>
+      <p class="section-tag">Excellence</p>
+      <h2 class="section-title">Quality Control & Workplace</h2>
+      <div class="section-line"></div>
+      <div class="quality-points">
+        <div class="quality-point">
+          <div class="quality-icon">🔍</div>
+          <div class="quality-text">
+            <h4>Scrupulous Quality Checks</h4>
+            <p>MALIHA has perfected its Quality Control System over a decade, ensuring flawless production from raw materials to finished goods.</p>
+          </div>
+        </div>
+        <div class="quality-point">
+          <div class="quality-icon">📋</div>
+          <div class="quality-text">
+            <h4>Best AQL Standards</h4>
+            <p>Due to firm grip on quality regulations, MALIHA can meet the best AQL requirements of all international clients.</p>
+          </div>
+        </div>
+        <div class="quality-point">
+          <div class="quality-icon">🛡️</div>
+          <div class="quality-text">
+            <h4>Safe Work Environment</h4>
+            <p>Emergency routes, fire detectors, ISO-compliant safety signage and protective equipment ensure worker safety above legal requirements.</p>
+          </div>
+        </div>
+        <div class="quality-point">
+          <div class="quality-icon">👩</div>
+          <div class="quality-text">
+            <h4>Women Empowerment</h4>
+            <p>MALIHA actively trains and promotes women to higher levels, strongly opposing all forms of discrimination and child labour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background: var(--dark); height: 450px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Quality Control" style="width:100%; height:100%; object-fit:cover; opacity:0.7;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <p class="section-tag">Reach Us</p>
+      <h2 class="section-title">Contact Information</h2>
+      <div class="section-line"></div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Factory & Corporate Office</div>
+            <div class="contact-value">Kutubail, Fatullah, Narayanganj, Bangladesh</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Telephone</div>
+            <div class="contact-value">800-2-7643199</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">info@malihaknitfashion.com<br>management@malihaknitfashion.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">Website</div>
+            <div class="contact-value">www.malihaknitfashion.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bank-info">
+      <h3>Banking Information</h3>
+      <div class="bank-detail">
+        <span class="bank-key">Bank</span>
+        <span class="bank-val">Islami Bank Bangladesh Ltd</span>
+      </div>
+      <div class="bank-detail">
+        <span class="bank-key">Branch</span>
+        <span class="bank-val">Khilgaon Branch, Dhaka</span>
+      </div>
+      <div class="bank-detail">
+        <span class="bank-key">Account Type</span>
+        <span class="bank-val">C.D Account</span>
+      </div>
+      <div class="bank-detail">
+        <span class="bank-key">Account No.</span>
+        <span class="bank-val">1805</span>
+      </div>
+      <div class="bank-detail">
+        <span class="bank-key">SWIFT Code</span>
+        <span class="bank-val">IBBLBDDH226</span>
+      </div>
+      <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--orange);">
+        <p style="font-size: 0.85rem; color: var(--gray); line-height: 1.8;">
+          <strong>Dyeing Partners:</strong><br>
+          Microfiber · Azad Rifat Fibres · Sinha Textile · Unity Composite · Azad Knit Dyeing
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; margin-bottom: 10px;">
+    <span>MALIHA</span> KNIT FASHION LIMITED
+  </p>
+  <p>© 2026 Maliha Knit Fashion Limited · Kutubail, Fatullah, Narayanganj, Bangladesh</p>
+  <p style="margin-top: 10px;">
+    <span>Your Apparel Partner</span> · 
+    <a href="mailto:info@malihaknitfashion.com" style="color: var(--orange); text-decoration: none;">info@malihaknitfashion.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
